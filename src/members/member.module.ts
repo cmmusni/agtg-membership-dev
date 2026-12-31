@@ -5,10 +5,11 @@ import { Members } from './entities/member.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { MulterModule } from '@nestjs/platform-express';
 import { FocusGroupModule } from '../focusGroup/focusGroup.module';
-import { AreaModule } from 'src/area/area.module';
-import { LocationModule } from 'src/location/location.module';
-import { Attendance } from 'src/attendance/entities/attendance.entity';
-import { CellgroupLeaderModule } from 'src/cellgroupLeaders/cellgroup-leader.module';
+import { AreaModule } from '../area/area.module';
+import { LocationModule } from '../location/location.module';
+import { Attendance } from '../attendance/entities/attendance.entity';
+import { CellgroupLeaderModule } from '../cellgroupLeaders/cellgroup-leader.module';
+import { UPLOAD_DIR } from '../shared/utils/uploadDir';
 @Module({
   imports: [
     TypeOrmModule.forFeature([
@@ -17,7 +18,7 @@ import { CellgroupLeaderModule } from 'src/cellgroupLeaders/cellgroup-leader.mod
     ]),
     forwardRef(() => CellgroupLeaderModule),
     MulterModule.register({
-      dest: './tmp',
+      dest: UPLOAD_DIR,
     }),
     FocusGroupModule,
     AreaModule,

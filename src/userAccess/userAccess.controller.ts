@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { UserAccessService } from './userAccess.service';
 import { UserAccessDto } from './dto/userAccess.dto';
 import { UserAccessMenuDto } from './dto/userAccessMenu.dto';

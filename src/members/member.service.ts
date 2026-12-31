@@ -10,11 +10,11 @@ import { LocationService } from '../location/location.service';
 import { PageOptionsDto } from '../shared/pagination/page-option.dto';
 import { PageMetaDto } from '../shared/pagination/page-meta.dto';
 import { MemberFilterResponseDto } from './dto/memberFilterResponse.dto';
-import { FilterResponseDto } from 'src/shared/pagination/dto/filterResponse.dto';
+import { FilterResponseDto } from '../shared/pagination/dto/filterResponse.dto';
 import { MemberFilterDto } from './dto/memberFilter.dto';
 import { MemberAreaDto } from './dto/memberArea.dto';
-import { Attendance } from 'src/attendance/entities/attendance.entity';
-import { CellgroupLeaderService } from 'src/cellgroupLeaders/cellgroup-leader.service';
+import { Attendance } from '../attendance/entities/attendance.entity';
+import { CellgroupLeaderService } from '../cellgroupLeaders/cellgroup-leader.service';
 import { ArchiveMemberDto } from './dto/archiveMember.dto';
 import { MemberFullDeleteDto } from './dto/memberFullDelete.dto';
 

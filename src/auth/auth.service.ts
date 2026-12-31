@@ -1,8 +1,8 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { UserService } from 'src/users/user.service';
+import { UserService } from '../users/user.service';
 import * as bcrypt from 'bcrypt';
-import { UserAccessService } from 'src/userAccess/userAccess.service';
+import { UserAccessService } from '../userAccess/userAccess.service';
 
 interface UserAccessMenu {
   name: string;

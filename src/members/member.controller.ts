@@ -15,12 +15,14 @@ import { Repository } from 'typeorm';
 import { MemberService } from './member.service';
 import { ApiBearerAuth, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import { MemberDto } from './dto/member.dto';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { MemberFileUploadDto } from './dto/memberFile.dto';
-import { csvFileName } from 'src/shared/utils/csvUpload';
+import { csvFileName } from '../shared/utils/csvUpload';
 import { readFileSync } from 'fs';
+import { join } from 'path';
+import { UPLOAD_DIR } from '../shared/utils/uploadDir';
 import { parse } from 'papaparse';
 import { PageOptionsDto } from '../shared/pagination/page-option.dto';
 import { MemberFilterDto } from './dto/memberFilter.dto';
@@ -32,7 +34,7 @@ import { ArchiveMemberDto } from './dto/archiveMember.dto';
 import { MemberFullDeleteDto } from './dto/memberFullDelete.dto';
 import { IsCellgroupLeaderDto } from './dto/isCellgroupLeader.dto';
 import { CellgroupLeader } from '../cellgroupLeaders/entities/cellgroup-leader.entity';
-import { CellgroupLeaderService } from 'src/cellgroupLeaders/cellgroup-leader.service';
+import { CellgroupLeaderService } from '../cellgroupLeaders/cellgroup-leader.service';
 
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
@@ -78,7 +80,7 @@ export class MemberController {
   @UseInterceptors(
     FileInterceptor('files', {
       storage: diskStorage({
-        destination: './tmp',
+        destination: UPLOAD_DIR,
         filename: csvFileName,
       }),
     }),
@@ -86,7 +88,7 @@ export class MemberController {
   @ApiConsumes('multipart/form-data')
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async upload(@Body() body: MemberFileUploadDto) {
-    const csvFile = readFileSync('./tmp/data.csv');
+    const csvFile = readFileSync(join(UPLOAD_DIR, 'data.csv'));
     const csvData = csvFile.toString();
 
     const parseCsv = await parse(csvData, {

@@ -1,12 +1,12 @@
 import { Module } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { UserModule } from 'src/users/user.module';
+import { UserModule } from '../users/user.module';
 import { AuthController } from './auth.controller';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './jwt.strategy';
 import { LocalStrategy } from './local.strategy';
-import { UserAccessModule } from 'src/userAccess/userAccess.module';
+import { UserAccessModule } from '../userAccess/userAccess.module';
 
 @Module({
   imports: [

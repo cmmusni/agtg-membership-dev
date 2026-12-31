@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { FocusGroupService } from './focusGroup.service';
 import { FocusGroupDto } from './dto/focusGroup.dto';
 import { FocusGroupTopicDto } from './dto/focusGroupTopic.dto';

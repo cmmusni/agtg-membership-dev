@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
 import { IsNotEmpty, IsString, MinLength } from 'class-validator';
-import { CompareField } from 'src/shared/decorators/compareField';
+import { CompareField } from '../../shared/decorators/compareField';
 
 export class ChangePasswordDto {
   @ApiProperty({ example: '123456', required: true })

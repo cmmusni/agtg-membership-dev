@@ -10,7 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { LgFinisherService } from './lgFinisher.service';
 import { LgFinisherDto } from './dto/lgFinisher.dto';
 import { FilterLgFinisherDto } from './dto/filter-lgFinisher.dto';

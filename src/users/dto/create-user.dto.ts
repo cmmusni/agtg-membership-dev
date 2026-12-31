@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
 import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
-import { CompareField } from 'src/shared/decorators/compareField';
+import { CompareField } from '../../shared/decorators/compareField';
 
 export class CreateUserDto {
   @ApiProperty({ example: 'admin', required: true })

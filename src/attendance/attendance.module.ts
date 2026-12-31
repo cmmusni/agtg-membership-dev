@@ -3,7 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AttendanceService } from './attendance.service';
 import { AttendanceController } from './attendance.controller';
 import { Attendance } from './entities/attendance.entity';
-import { MemberModule } from 'src/members/member.module';
+import { MemberModule } from '../members/member.module';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Attendance]), MemberModule],

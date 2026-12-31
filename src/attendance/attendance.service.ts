@@ -10,7 +10,7 @@ import { plainToInstance } from 'class-transformer';
 import { Attendance, AttendanceType } from './entities/attendance.entity';
 import { AttendanceDto } from './dto/attendance.dto';
 import { FilterAttendanceDto } from './dto/filter-attendance.dto';
-import { MemberService } from 'src/members/member.service';
+import { MemberService } from '../members/member.service';
 
 @Injectable()
 export class AttendanceService {

@@ -1,6 +1,6 @@
 import { Expose } from 'class-transformer';
 import { Members } from '../entities/member.entity';
-import { FilterResponseDto } from 'src/shared/pagination/dto/filterResponse.dto';
+import { FilterResponseDto } from '../../shared/pagination/dto/filterResponse.dto';
 
 export class MemberFilterResponseDto {
   @Expose()

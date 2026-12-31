@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { LifeGroupTopicService } from './lifeGroupTopic.service';
 import { LifeGroupTopicDto } from './dto/lifeGroupTopic.dto';
 import { FilterLifeGroupTopicDto } from './dto/filter-lifeGroupTopic.dto';

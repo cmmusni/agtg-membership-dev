@@ -94,3 +94,12 @@ npm run migration:generate --name={name of migration}
 
 ## run in prod using pm2
 pm2 start npm --name="agtg-api" -- run start:prod
+
+## Deploy to Vercel
+The project is linked to Vercel as `agtg-membership-dev` and deploys from the `main` branch: https://agtg-membership-dev.vercel.app (Swagger at `/swagger`).
+
+- Vercel detects `src/main.ts` and runs the API as a single function; no `vercel.json` is needed.
+- Set `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL=true`, `JWT_SECRET`, `RECAPTCHA_SECRET_KEY`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the Vercel project's environment variables.
+- Migrations do not run on deploy. Run `npm run migrate` with the `DB_*` variables pointing at the hosted database.
+- Use relative imports, not `src/...` paths: Vercel does not rewrite them.
+- `engines.node` keeps Vercel below Node 25, which removed an API that the JWT dependencies still use.

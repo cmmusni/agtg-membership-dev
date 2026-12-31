@@ -20,8 +20,23 @@ async function bootstrap() {
     .addBearerAuth()
     .build();
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('/swagger', app, document);
+  // Vercel does not bundle swagger-ui-dist's static files, so load them from a CDN there.
+  const swaggerCdn = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14';
+  SwaggerModule.setup(
+    '/swagger',
+    app,
+    document,
+    process.env.VERCEL
+      ? {
+          customCssUrl: `${swaggerCdn}/swagger-ui.css`,
+          customJs: [
+            `${swaggerCdn}/swagger-ui-bundle.js`,
+            `${swaggerCdn}/swagger-ui-standalone-preset.js`,
+          ],
+        }
+      : undefined,
+  );
 
-  await app.listen(3000);
+  await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();

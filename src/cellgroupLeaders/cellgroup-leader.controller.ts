@@ -18,7 +18,7 @@ import {
   ApiBearerAuth,
 } from '@nestjs/swagger';
 import { CellgroupLeader } from './entities/cellgroup-leader.entity';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { HasMembersDto } from './dto/has-members.dto';
 
 @ApiBearerAuth()
