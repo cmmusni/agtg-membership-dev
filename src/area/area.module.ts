@@ -1,0 +1,13 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Area } from './entities/area.entity';
+import { AreaService } from './area.service';
+import { AreaController } from './area.controller';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Area])],
+  exports: [AreaService],
+  controllers: [AreaController],
+  providers: [AreaService],
+})
+export class AreaModule {}

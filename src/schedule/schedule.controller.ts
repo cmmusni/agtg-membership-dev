@@ -1,0 +1,57 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { ScheduleService } from './schedule.service';
+import { ScheduleDto } from './dto/schedule.dto';
+import { FilterScheduleDto } from './dto/filter-schedule.dto';
+
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard)
+@ApiTags('Schedule')
+@Controller('/schedules')
+export class ScheduleController {
+  constructor(private readonly service: ScheduleService) {}
+
+  @Post()
+  create(@Body() createDto: ScheduleDto) {
+    const response = this.service.create(createDto);
+    return response;
+  }
+
+  @Get('/')
+  async findAll(@Query() filterDto: FilterScheduleDto) {
+    const response = await this.service.findAll(filterDto);
+    return response;
+  }
+
+  @Get('/:id')
+  async findById(@Param('id') id: string) {
+    const response = await this.service.findById(id);
+    if (!response) {
+      return {
+        message: 'Data not found',
+      };
+    }
+    return response;
+  }
+
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() updateDto: ScheduleDto) {
+    return this.service.update(id, updateDto);
+  }
+
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.service.remove(id);
+  }
+}
